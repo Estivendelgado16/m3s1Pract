@@ -21,32 +21,41 @@ function addTask() {
         taskInput.focus();
         
         renderTasks(); // <--- Llamamos a la función de dibujo
+        deleteTask();
     }
 }
 
 function renderTasks() {
-    // 1. Limpiamos lo que había antes para no duplicar
     taskContainer.innerHTML = "";
 
-    // 2. Recorremos el array y creamos el HTML para cada tarea
     task.forEach((item) => {
         const taskCard = document.createElement('div');
         taskCard.classList.add('task-card');
 
-        // Usamos template strings para inyectar la estructura de tu diseño
         taskCard.innerHTML = `
             <div class="task-content">
                 <input type="checkbox" id="task-${item.id}" ${item.completada ? 'checked' : ''}>
                 <label for="task-${item.id}">${item.texto}</label>
             </div>
-            <span class="status-dot"></span>
+            <button class="btnDelete" data-id="${item.id}">Eliminar</button>
         `;
 
-        // 3. Lo metemos en el contenedor
         taskContainer.appendChild(taskCard);
+
+        // Agregamos el evento de eliminar a ESTE botón específico
+        const btnDelete = taskCard.querySelector('.btnDelete');
+        btnDelete.addEventListener('click', () => {
+            deleteTask(item.id);
+        });
+
+        // Agregamos el evento para marcar como completada (opcional pero recomendado)
+        const checkbox = taskCard.querySelector('input');
+        checkbox.addEventListener('change', () => {
+            item.completada = checkbox.checked;
+            updateCounter();
+        });
     });
 
-    // Actualizamos el contador de tareas pendientes (opcional)
     updateCounter();
 }
 
@@ -55,3 +64,15 @@ function updateCounter() {
     const pendientes = task.filter(t => !t.completada).length;
     counter.textContent = `${pendientes} tareas pendientes`;
 }
+
+
+function deleteTask(id) {
+    // Filtramos el array: nos quedamos con todas las tareas MENOS la que tiene ese ID
+    task = task.filter(item => item.id !== id);
+    
+    // Volvemos a dibujar la lista
+    renderTasks();
+}
+
+
+

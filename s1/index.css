@@ -105,6 +105,15 @@ input[type="text"] {
     gap: 12px;
 }
 
+
+.btnDone{
+    background-color: chartreuse;
+    border-radius: 10px;
+    width: 40px;
+}
+
+
+
 /* Footer & Filters */
 .footer {
     margin-top: 2rem;
