@@ -1,55 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora</title>
+    <title>Mis Tareas Pro</title>
     <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <main>
-        <section class="header">
-            <div>
+    <main class="app-container">
+        <header class="header">
+            <div class="header-info">
                 <h1>Mis Tareas</h1>
-                <p>Jueves, 24 de octubre</p>
-                
+                <p id="current-date">Jueves, 24 de octubre</p>
             </div>
-            <div>
-                <img src="" alt="img">
-                <img src="" alt="img">
+            <div class="user-avatar">
+                <div class="avatar-circle"></div>
             </div>
-        </section>
-        <section class="main">
-            <div  class="mainTop">
-                <div>
-                    <span>Agregar</span>
-                </div>
-                <div>
-                    <input type="text">
-                </div>
-            </div>
-
-                
-            <div class="mainBottom">
-                <p>Revisar coreos del cliente </p>
-                <span></span>
-            </div>
-        </section>
-
-        <section class="footer">
-            <p>3 tareas pendientes</p>
-            
-            <div>
-                <p>Todos</p>
-                <p>Activos</p>
-                <p>Completados</p>
-                
-            </div>
-            
-            <p>limpiar completados</p>
-        </section>
-
+        </header>
         
+
+        <section class="input-section">
+            <form class="input-group">
+                <input id="inputTask" class="inputTask"  type="text" placeholder="¿Qué vamos a lograr hoy?">
+                <button  id="clear-btn" class="add-btn">Agregar</button>
+            </form>
+        </section>
+
+        <section class="tasks-section" id="taskContainer">
+            <div class="task-card">
+                <div class="task-content">
+                    <input type="checkbox" id="task1">
+                    <label for="task1">Revisar correos del cliente</label>
+                </div>
+                <span class="status-dot"></span>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p class="pending-count">3 tareas pendientes</p>
+            <nav class="filters">
+                <button class="active">Todos</button>
+                <button>Activos</button>
+                <button>Completados</button>
+            </nav>
+            <button class="clear-btn">Limpiar completados</button>
+        </footer>
     </main>
+    <script src="./calcj.js"></script>
 </body>
 </html>
