@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Minimalista</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./index.css">
+
+    <!-- Fuente -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- JS como módulo -->
+    <script type="module" src="./main.js" defer></script>
+</head>
+<body>
+
+<div class="contCal">
+    <header class="headerCal">
+        <h1>Calc</h1>
+        <nav class="navMenu">
+            <a href="#" class="active">BASIC</a>
+            <a href="#">SCIENTIFIC</a>
+            <a href="#">SETTINGS</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contSlideLeft">
+            <div class="calTop">
+                <p id="historyText" class="historyText">0</p>
+                <h2 id="resultText" class="resultText">0</h2>
+            </div>
+
+            <div class="sliderightNum">
+                <!-- Fila 1 -->
+                <button data-action="clear" class="btn-op">AC</button>
+                <button class="btn-op">+/-</button>
+                <button data-op="%" class="btn-op">%</button>
+                <button data-op="/" class="btn-action">÷</button>
+
+                <!-- Fila 2 -->
+                <button class="btn-num">7</button>
+                <button class="btn-num">8</button>
+                <button class="btn-num">9</button>
+                <button data-op="x" class="btn-action">×</button>
+
+                <!-- Fila 3 -->
+                <button class="btn-num">4</button>
+                <button class="btn-num">5</button>
+                <button class="btn-num">6</button>
+                <button data-op="-" class="btn-action">−</button>
+
+                <!-- Fila 4 -->
+                <button class="btn-num">1</button>
+                <button class="btn-num">2</button>
+                <button class="btn-num">3</button>
+                <button data-op="+" class="btn-action">+</button>
+
+                <!-- Fila 5 -->
+                <button class="btn-num">0</button>
+                <button class="btn-num">.</button>
+                <button data-action="delete" class="btn-op">DEL</button>
+                <button data-action="equal" class="btn-equal">=</button>
+            </div>
+        </section>
+
+        <aside class="slideright">
+            <p>HISTORY</p>
+            <div class="history-list"></div>
+        </aside>
+    </main>
+</div>
+
+</body>
+</html>

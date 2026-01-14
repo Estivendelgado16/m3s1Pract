@@ -1,0 +1,137 @@
+:root {
+    --bg-dark: #141414;
+    --bg-accent: #1e1e1e;
+    --text-main: #f5f5dc; /* Beige */
+    --text-dim: #888;
+    --accent-color: #709bb8; /* El azul de tu fondo original */
+}
+
+body {
+    background-color: var(--accent-color);
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.contCal {
+    width: 800px; /* Tamaño fijo para balancear el diseño */
+    background-color: #222;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+/* Header */
+.headerCal {
+    background-color: var(--bg-dark);
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 30px;
+    align-items: center;
+}
+
+.headerCal h1 {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.navMenu a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.7rem;
+    margin-left: 15px;
+    transition: 0.3s;
+}
+
+.navMenu a.active, .navMenu a:hover {
+    color: var(--text-main);
+}
+
+/* Main Layout */
+main {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr;
+    background-color: var(--bg-dark);
+}
+
+.contSlideLeft {
+    padding: 30px;
+    border-right: 1px solid #222;
+}
+
+/* Pantalla de resultados */
+.calTop {
+    text-align: right;
+    margin-bottom: 30px;
+    padding: 10px;
+}
+
+.historyText {
+    color: var(--text-dim);
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+
+.resultText {
+    font-size: 3rem;
+    font-weight: 300;
+}
+
+/* Teclado */
+.sliderightNum {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.sliderightNum button {
+    background-color: var(--bg-accent);
+    border: none;
+    height: 70px;
+    border-radius: 12px;
+    color: var(--text-main);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sliderightNum button img {
+    width: 20px;
+ 
+}
+
+.sliderightNum button:hover {
+    background-color: #2a2a2a;
+    transform: translateY(-2px);
+}
+
+/* Colores especiales para botones */
+.btn-op { color: #a5a5a5; }
+.btn-action img { filter: brightness(1.5); }
+.btn-equal {
+    background-color: var(--text-main) !important;
+}
+.btn-equal img {
+    filter: invert(1) !important;
+}
+
+/* Barra lateral de historial */
+.slideright {
+    background-color: var(--bg-dark);
+    padding: 30px 20px;
+    border-left: 1px solid #222;
+}
+
+.slideright p {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
