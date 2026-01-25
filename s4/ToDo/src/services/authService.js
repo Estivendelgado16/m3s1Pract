@@ -1,11 +1,16 @@
 // src/services/authService.js
-import { login } from '../store/authStore'
+import { authStore } from "../store/authStore.js";
 
-export function loginUser(username, password) {
-  // Simulación de API
+export function login(username, password) {
   if (username === 'admin' && password === '1234') {
-    login()
+    authStore.isAuthenticated = true
+    authStore.user = { name: username}
     return true
   }
   return false
+}
+
+export function logout() {
+  authStore.isAuthenticated = false
+  authStore.user = null
 }

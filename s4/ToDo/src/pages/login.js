@@ -1,27 +1,33 @@
 // src/pages/Login.js
-import { loginUser } from '../services/authService'
+import { login } from '../services/authService.js'
+import { router } from '../router/index.js'
 
-export function Login() {
-  const div = document.createElement('div')
+export function LoginPage() {
+  setTimeout(() => {
+    document.getElementById('loginForm')
+      .addEventListener('submit', (e) => {
+        e.preventDefault()
 
-  div.innerHTML = `
-    <h1>Login</h1>
-    <input id="user" placeholder="Usuario" />
-    <input id="pass" type="password" placeholder="Contraseña" />
-    <button>Entrar</button>
-  `
+        const user = e.target.user.value
+        const pass = e.target.pass.value
 
-  div.querySelector('button').addEventListener('click', () => {
-    const user = div.querySelector('#user').value
-    const pass = div.querySelector('#pass').value
+        const success = login(user, pass)
 
-    if (loginUser(user, pass)) {
-      window.history.pushState({}, '', '/')
-      window.location.reload()
-    } else {
-      alert('Credenciales incorrectas')
-    }
+        if (success) {
+          history.pushState({}, '', '/todo')
+          router()
+        } else {
+          alert('Credenciales incorrectas')
+        }
+      })
   })
 
-  return div
+  return `
+    <h1>Login</h1>
+    <form id="loginForm">
+      <input name="user" placeholder="usuario" />
+      <input name="pass" type="password" placeholder="password" />
+      <button>Entrar</button>
+    </form>
+  `
 }

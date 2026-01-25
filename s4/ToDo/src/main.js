@@ -1,7 +1,5 @@
 // src/main.js
-import { App } from './app'
+import './style.css'
+import { initApp } from './app.js'
 
-
-const root = document.querySelector('#app')
-root.innerHTML = ''
-root.appendChild(App())
+initApp()

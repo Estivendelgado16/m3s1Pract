@@ -1,12 +1,6 @@
 // src/App.js
-import { renderRoute } from './router/router'
-import { Navbar } from './components/navbar'
+import { router } from "./router/index.js";
 
-export function App() {
-  const container = document.createElement('div')
-
-  container.appendChild(Navbar())
-  container.appendChild(renderRoute())
-
-  return container
+export function initApp() {
+  router()
 }
