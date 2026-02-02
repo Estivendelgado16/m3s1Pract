@@ -1,0 +1,60 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header contenedor */
+.contHeader {
+    background-color: antiquewhite;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Logo */
+.contHeader h1 {
+    font-size: 1.8rem;
+    color: #333;
+    cursor: default;
+}
+
+/* Navegación */
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px; /* Espacio entre links */
+}
+
+/* Links del header */
+nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+/* Hover sobre links */
+nav a:hover {
+    background-color: #f0e6d2;
+    color: #000;
+}
+
+/* Responsive básico */
+@media (max-width: 600px) {
+    .contHeader {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        gap: 15px;
+        margin-top: 10px;
+    }
+}

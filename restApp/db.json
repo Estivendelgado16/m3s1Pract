@@ -1,0 +1,26 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "email": "user@restorapp.com",
+            "password": "1234",
+            "role": "user",
+            "name": "carlos"
+        },
+        {
+            "id": 2,
+            "email": "admin@restorapp.com",
+            "password": "1234",
+            "role": "admin",
+            "name": "admin"
+        }
+    ],
+    "pedidos": [
+        {
+      "id": 1,
+      "userId": 1,
+      "estado": "pendiente",
+      "items": ["Pizza", "Coca"]
+    }
+    ]
+}

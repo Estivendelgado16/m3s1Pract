@@ -2,6 +2,7 @@ import { authStore } from '../store/authStore.js'
 import { LoginPage } from '../pages/Login.js'
 import { TodoPage } from '../pages/Todo.js'
 
+
 const routes = {
   '/': LoginPage,
   '/todo': TodoPage
